@@ -1,0 +1,27 @@
+<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="120" height="120" rx="20" fill="#F4EFE2" />
+  <defs>
+    <clipPath id="seybay-fav-clip">
+      <circle cx="65" cy="58" r="42" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#seybay-fav-clip)">
+    <circle cx="65" cy="58" r="42" fill="#324652" />
+    <line x1="64" y1="30" x2="112" y2="78" stroke="#F4EFE2" stroke-width="5.5" />
+    <line x1="60" y1="43" x2="108" y2="91" stroke="#F4EFE2" stroke-width="5.5" />
+    <line x1="56" y1="56" x2="104" y2="104" stroke="#F4EFE2" stroke-width="5.5" />
+    <line x1="52" y1="69" x2="100" y2="117" stroke="#F4EFE2" stroke-width="5.5" />
+  </g>
+  <path
+    d="M17 98C18 82 20 68 23 58C20 53 19 46 24 41C20 35 27 25 40 24C49 23 58 26 65 32C71 36 78 40 82 47C84 51 83 56 79 58C77 56 74 54 70 53C67 59 68 65 73 72C67 74 62 76 58 82C54 87 51 93 49 99H17Z"
+    fill="#1D262A"
+  />
+  <path
+    d="M27 56C25 49 26 42 32 37C30 34 35 29 44 28C51 28 58 31 63 36C56 37 51 42 50 49C49 54 51 59 56 64L51 61L50 69L44 62L42 71L36 62L33 70L29 61L24 66L27 56Z"
+    fill="#F4EFE2"
+  />
+  <circle cx="53" cy="40" r="3.4" fill="#1D262A" />
+  <circle cx="54" cy="39" r="1.2" fill="#F4EFE2" />
+  <path d="M62 42C69 42 75 45 78 51" stroke="#F4EFE2" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M29 73L36 80L41 72L47 81L53 73L58 80" stroke="#F4EFE2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

@@ -1,6 +1,6 @@
 {
   "name": "SEYBAY",
-  "description": "Website promosi dan demo interaktif web untuk SEYBAY — game simulasi pemeriksaan dokumen distopia di pos perbatasan Azura Corp.",
+  "description": "Kenali SEYBAY: The Last Outpost, game simulasi pemeriksaan dokumen distopia buatan Unity Engine. Unduh prototipe Windows di itch.io lewat seybay.web.id.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

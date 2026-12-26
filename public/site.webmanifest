@@ -1,0 +1,17 @@
+{
+  "name": "SEYBAY — The Last Outpost",
+  "short_name": "SEYBAY",
+  "description": "Game simulasi pemeriksaan dokumen distopia buatan Unity Engine khusus Windows.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4EFE2",
+  "theme_color": "#324652",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

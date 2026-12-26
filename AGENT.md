@@ -29,6 +29,7 @@ Panduan konteks untuk sesi AI berikutnya agar seluruh keputusan produk, aset, da
 - `/src/components/ScrollShowcase.tsx` — `ScrollHeatBar`, `ParallaxHeroSection` (zoom loket + ekspansi full-bleed + jam `14:34`), `FlyThroughStage` (lorong perspektif 3D CSS `perspective: 1050px` dengan 6 arsip), `HomeAtmosphereStrip` (paralaks berlawanan `jendela.webp` & `lemari.webp`), dan `AnimatedRoadmapSection` (garis linimasa mengikuti guliran).
 - `/src/App.tsx` — Shell utama, integrasi `Lenis` smooth scroll (menghormati `prefers-reduced-motion`), navbar 3-zona, layout asimetris `#fitur`, tab arketipe `#arketipe`, CTA `#unduh` dengan pratinjau klik stempel, dan footer ringkas.
 - `/public/assets/seybay/web/` — Aset game asli dari Google Drive yang sudah dipangkas & dioptimasi ke WebP: `bag.webp`, `coffee_mug.webp`, `cover_book.webp`, `hal1_book.webp`, `jam_digital.webp`, `jendela.webp`, `kalender.webp`, `lemari.webp`, `luar_loket.webp`, `meja_loket.webp`, `papan_buletin.webp`, `papan.webp`, `phone.webp`, `single_paper.webp`, `stempel_green.webp`, `stempel_red.webp`, `tivi.webp`.
+- `/public/` (SEO untuk `https://seybay.web.id/`) — `robots.txt`, `sitemap.xml`, `og-seybay.jpg` (1200×630), `favicon.svg`, dan `site.webmanifest`.
 
 ## Tech Stack & Verifikasi
 - React 19, TypeScript, Vite, Tailwind CSS v4, `framer-motion`, `lenis`, `lucide-react`.
