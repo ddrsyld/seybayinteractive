@@ -45,7 +45,10 @@ export function ScrollHeatBar() {
 export function ParallaxHeroSection() {
   const heroRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
-  const [frameBounds, setFrameBounds] = useState({ top: 280, side: 24 });
+  const [frameBounds, setFrameBounds] = useState(() => ({
+    top: typeof window !== 'undefined' && window.innerWidth < 640 ? 310 : 280,
+    side: typeof window !== 'undefined' && window.innerWidth < 640 ? 12 : 24,
+  }));
 
   useEffect(() => {
     const measure = () => {
@@ -53,18 +56,32 @@ export function ParallaxHeroSection() {
       const parent = titleRef.current.parentElement;
       const titleRect = titleRef.current.getBoundingClientRect();
       const parentTop = parent ? parent.getBoundingClientRect().top : 0;
-      const top = Math.max(
-        180,
-        Math.min(window.innerHeight * 0.56, Math.round(titleRect.bottom - parentTop + 20))
-      );
+      const gap = window.innerWidth < 640 ? 18 : 24;
+      const top = Math.max(160, Math.round(titleRect.bottom - parentTop + gap));
       const minGutter = window.innerWidth >= 640 ? 24 : 12;
       const side = Math.max(minGutter, Math.round((window.innerWidth - 1320) / 2));
-      setFrameBounds({ top, side });
+      setFrameBounds((prev) =>
+        prev.top === top && prev.side === side ? prev : { top, side }
+      );
     };
 
     measure();
     window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
+
+    let observer: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== 'undefined' && titleRef.current) {
+      observer = new ResizeObserver(measure);
+      observer.observe(titleRef.current);
+    }
+
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(measure).catch(() => {});
+    }
+
+    return () => {
+      window.removeEventListener('resize', measure);
+      observer?.disconnect();
+    };
   }, []);
 
   const { scrollYProgress } = useScroll({
@@ -89,77 +106,73 @@ export function ParallaxHeroSection() {
   );
   const hudTop = useTransform(smoothProgress, [0, 0.42], [14, 78]);
 
-  const boothScale = useTransform(smoothProgress, [0, 1], [1, 1.26]);
+  const boothScale = useTransform(smoothProgress, [0, 1], [1, 1.24]);
   const boothOpacity = useTransform(smoothProgress, [0.78, 1], [1, 0.28]);
   const skyScale = useTransform(smoothProgress, [0, 1], [1, 1.1]);
   const skylineY = useTransform(smoothProgress, [0, 1], ['0%', '16%']);
 
-  const bookX = useTransform(smoothProgress, [0, 1], [0, -180]);
-  const bookY = useTransform(smoothProgress, [0, 1], [0, 64]);
-  const bookScale = useTransform(smoothProgress, [0, 1], [1, 1.22]);
-  const clockX = useTransform(smoothProgress, [0, 1], [0, -110]);
-  const clockY = useTransform(smoothProgress, [0, 1], [0, 40]);
+  const bookX = useTransform(smoothProgress, [0, 1], [0, -140]);
+  const bookY = useTransform(smoothProgress, [0, 1], [0, 56]);
+  const bookScale = useTransform(smoothProgress, [0, 1], [1, 1.18]);
+  const clockX = useTransform(smoothProgress, [0, 1], [0, -100]);
+  const clockY = useTransform(smoothProgress, [0, 1], [0, 38]);
   const ticketY = useTransform(smoothProgress, [0, 1], [0, -24]);
-  const ticketScale = useTransform(smoothProgress, [0, 1], [1, 1.12]);
-  const greenStampX = useTransform(smoothProgress, [0, 1], [0, 120]);
-  const greenStampY = useTransform(smoothProgress, [0, 1], [0, -48]);
-  const redStampX = useTransform(smoothProgress, [0, 1], [0, 200]);
-  const redStampY = useTransform(smoothProgress, [0, 1], [0, 56]);
-  const mugY = useTransform(smoothProgress, [0, 1], [0, 80]);
+  const ticketScale = useTransform(smoothProgress, [0, 1], [1, 1.1]);
+  const greenStampX = useTransform(smoothProgress, [0, 1], [0, 100]);
+  const greenStampY = useTransform(smoothProgress, [0, 1], [0, -44]);
+  const redStampX = useTransform(smoothProgress, [0, 1], [0, 160]);
+  const redStampY = useTransform(smoothProgress, [0, 1], [0, 52]);
+  const mugY = useTransform(smoothProgress, [0, 1], [0, 72]);
 
-  const titleOpacity = useTransform(smoothProgress, [0, 0.28], [1, 0]);
-  const titleY = useTransform(smoothProgress, [0, 0.3], [0, -32]);
+  const titleOpacity = useTransform(smoothProgress, [0, 0.24], [1, 0]);
+  const titleY = useTransform(smoothProgress, [0, 0.26], [0, -28]);
 
   return (
     <section
       id="beranda"
       ref={heroRef}
-      className="relative h-[170vh] border-b border-paper-line paper-surface"
+      className="relative h-[155vh] sm:h-[170vh] border-b border-paper-line paper-surface"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
+      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden">
         <motion.div
           ref={titleRef}
           style={{ opacity: titleOpacity, y: titleY }}
-          className="relative z-10 mx-auto w-full max-w-[1160px] px-6 pt-24 sm:pt-28"
+          className="relative z-10 mx-auto w-full max-w-[1160px] px-5 sm:px-6 pt-20 sm:pt-28"
         >
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
             <div className="max-w-2xl">
-              <div className="flex items-center gap-3.5 sm:gap-4">
-                <SeybayEagleMark className="h-12 w-12 sm:h-16 sm:w-16 shrink-0" />
+              <div className="flex items-center gap-3 sm:gap-4">
+                <SeybayEagleMark className="h-10 w-10 sm:h-16 sm:w-16 shrink-0" />
                 <h1
                   className="font-display font-semibold tracking-[0.04em] text-ink leading-none"
-                  style={{ fontSize: 'clamp(2.75rem, 6vw, 4.75rem)' }}
+                  style={{ fontSize: 'clamp(2.25rem, 6vw, 4.75rem)' }}
                 >
                   SEYBAY
                 </h1>
                 <div className="flex flex-col gap-1 shrink-0" aria-hidden="true">
-                  <span className="h-2 w-10 bg-azura" />
-                  <span className="h-2 w-7 bg-ink" />
+                  <span className="h-2 w-8 sm:w-10 bg-azura" />
+                  <span className="h-2 w-5 sm:w-7 bg-ink" />
                 </div>
               </div>
 
-              <p className="mt-3 font-mono text-xs text-ink-muted">
-                Dibangun dengan <span className="text-ink font-medium">{GAME_META.engine}</span> · {GAME_META.platform} · {GAME_META.genre}
-              </p>
-
-              <p className="mt-3 font-display text-base sm:text-xl font-normal text-ink-secondary leading-snug max-w-xl">
+              <p className="mt-2.5 sm:mt-3 font-display text-sm sm:text-xl font-normal text-ink-secondary leading-snug max-w-xl">
                 {GAME_META.tagline}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 shrink-0">
+            <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 shrink-0">
               <a
                 href={ITCH_IO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-[4px] bg-reject px-6 py-3 font-display text-sm font-medium text-paper-card hover:bg-reject-hover transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 rounded-[4px] bg-reject px-4 py-2.5 sm:px-6 sm:py-3 font-display text-xs sm:text-sm font-medium text-paper-card hover:bg-reject-hover transition-colors whitespace-nowrap"
               >
                 Unduh di itch.io
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <a
                 href="#terbang"
-                className="border-b border-ink/35 pb-0.5 font-display text-sm font-medium text-ink hover:border-azura hover:text-azura transition-colors whitespace-nowrap"
+                className="border-b border-ink/35 pb-0.5 font-display text-xs sm:text-sm font-medium text-ink hover:border-azura hover:text-azura transition-colors whitespace-nowrap"
               >
                 Gulir menembus loket
               </a>
@@ -194,7 +207,7 @@ export function ParallaxHeroSection() {
 
           <motion.div
             style={{ top: hudTop }}
-            className="pointer-events-none absolute left-5 right-5 z-10 flex items-center justify-between font-mono text-[11px] text-paper/80 tabular-nums"
+            className="pointer-events-none absolute left-3.5 right-3.5 sm:left-5 sm:right-5 z-10 flex items-center justify-between font-mono text-[10px] sm:text-[11px] text-paper/80 tabular-nums"
           >
             <span>Pos perbatasan 04 · Seybay</span>
             <span>Suhu luar 43°C</span>
@@ -214,7 +227,7 @@ export function ParallaxHeroSection() {
             alt="Buku panduan aturan resmi Azura Corp bersampul kulit"
             referrerPolicy="no-referrer"
             style={{ x: bookX, y: bookY, scale: bookScale }}
-            className="hidden sm:block absolute left-[4%] bottom-[-5%] z-30 w-[14%] max-w-[190px] -rotate-6 prop-shadow-heavy select-none pointer-events-none will-change-transform"
+            className="block absolute left-[2.5%] sm:left-[4%] bottom-[2%] sm:bottom-[-4%] z-30 w-[19%] sm:w-[14%] max-w-[190px] -rotate-6 prop-shadow-heavy select-none pointer-events-none will-change-transform"
           />
 
           {/* Desk clock with 14:34 sheared to match the exact +9.2deg isometric bezel (flat LCD, no glow) */}
@@ -242,12 +255,14 @@ export function ParallaxHeroSection() {
             </div>
           </motion.div>
 
-          {/* Evacuation ticket center */}
+          {/* Evacuation ticket center (responsively scaled so full ticket stays legible on phones) */}
           <motion.div
             style={{ y: ticketY, scale: ticketScale }}
-            className="hidden sm:block absolute left-1/2 -translate-x-1/2 bottom-[4%] z-30 w-[34%] max-w-[360px] -rotate-2 pointer-events-none will-change-transform"
+            className="absolute left-1/2 -translate-x-1/2 bottom-[3%] sm:bottom-[4%] z-30 pointer-events-none will-change-transform"
           >
-            <SeybayTicketVisual stampState="empty" className="text-[85%]" />
+            <div className="w-[340px] origin-bottom scale-[0.46] sm:scale-[0.76] md:scale-[0.9] lg:scale-100 -rotate-2">
+              <SeybayTicketVisual stampState="empty" className="text-[85%]" />
+            </div>
           </motion.div>
 
           <motion.img
@@ -263,14 +278,14 @@ export function ParallaxHeroSection() {
             alt="Stempel hijau Approve"
             referrerPolicy="no-referrer"
             style={{ x: greenStampX, y: greenStampY }}
-            className="absolute right-[19%] sm:right-[15%] bottom-[9%] z-30 w-[19%] sm:w-[11%] max-w-[144px] -rotate-6 prop-shadow-heavy select-none pointer-events-none will-change-transform"
+            className="absolute right-[13%] sm:right-[15%] bottom-[11%] sm:bottom-[9%] z-30 w-[15%] sm:w-[11%] max-w-[144px] -rotate-6 prop-shadow-heavy select-none pointer-events-none will-change-transform"
           />
           <motion.img
             src="/assets/seybay/web/stempel_red.webp"
             alt="Stempel merah Reject"
             referrerPolicy="no-referrer"
             style={{ x: redStampX, y: redStampY }}
-            className="absolute right-[4%] bottom-[3%] z-30 w-[20%] sm:w-[12%] max-w-[152px] rotate-6 prop-shadow-heavy select-none pointer-events-none will-change-transform"
+            className="absolute right-[2%] sm:right-[4%] bottom-[3%] z-30 w-[16%] sm:w-[12%] max-w-[152px] rotate-6 prop-shadow-heavy select-none pointer-events-none will-change-transform"
           />
         </motion.div>
       </div>
