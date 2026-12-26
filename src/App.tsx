@@ -71,7 +71,7 @@ export default function App() {
       <div className="min-h-screen paper-surface text-ink">
         <ScrollHeatBar />
 
-        {/* ─── Top navigation bar (strict 3-zone contract) ─── */}
+        {/* Top navigation bar (strict 3-zone contract) */}
         <header className="fixed top-0 left-0 right-0 z-40 border-b border-paper-line bg-paper/92 backdrop-blur-sm">
           <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-8 px-6">
             <a
@@ -118,13 +118,13 @@ export default function App() {
         </header>
 
         <main>
-          {/* ─── 1. Sticky zoom hero through barred booth ─── */}
+          {/* 1. Sticky zoom hero through barred booth */}
           <ParallaxHeroSection />
 
-          {/* ─── 2. True 3D Z-axis archive corridor ─── */}
+          {/* 2. True 3D Z-axis archive corridor */}
           <FlyThroughStage />
 
-          {/* ─── 3. Fitur utama (asymmetric editorial layout) ─── */}
+          {/* 3. Fitur utama (asymmetric editorial layout) */}
           <section id="fitur" className="relative border-t border-paper-line paper-surface py-24 px-6">
             <div className="mx-auto max-w-[1160px]">
               <motion.div
@@ -235,7 +235,7 @@ export default function App() {
             </div>
           </section>
 
-          {/* ─── 4. Tujuh arketipe warga (warm kraft folder surface) ─── */}
+          {/* 4. Tujuh arketipe warga (warm kraft folder surface) */}
           <section id="arketipe" className="kraft-surface text-ink py-24 px-6 border-y border-paper-line">
             <div className="mx-auto max-w-[1160px]">
               <motion.div
@@ -339,13 +339,13 @@ export default function App() {
             </div>
           </section>
 
-          {/* ─── 5. Aldo's home parallax strip ─── */}
+          {/* 5. Aldo's home parallax strip */}
           <HomeAtmosphereStrip />
 
-          {/* ─── 6. Scroll-drawn 1-year roadmap ─── */}
+          {/* 6. Scroll-drawn 1-year roadmap */}
           <AnimatedRoadmapSection />
 
-          {/* ─── 7. Dedicated itch.io call-to-action with clickable stamp preview ─── */}
+          {/* 7. Dedicated itch.io call-to-action with clickable stamp preview */}
           <section id="unduh" className="paper-band border-t border-paper-line py-24 px-6">
             <div className="mx-auto max-w-[1160px]">
               <motion.div
@@ -436,7 +436,7 @@ export default function App() {
           </section>
         </main>
 
-        {/* ─── Quiet footer ─── */}
+        {/* Quiet footer */}
         <footer className="border-t border-paper-line paper-surface py-10 px-6">
           <div className="mx-auto flex max-w-[1160px] flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="flex items-center gap-3">

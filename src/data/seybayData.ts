@@ -140,25 +140,25 @@ export const ARCHETYPES: ArchetypeInfo[] = [
 
 export const ROADMAP_PHASES = [
   {
-    quarter: 'Q1 · Bulan 1–3',
+    quarter: 'Q1 · Bulan 1-3',
     phase: 'Pre-Production',
     status: 'Tahap saat ini',
     summary: 'Finalisasi GDD, desain karakter dan arketipe, alur cerita utama, serta prototipe Windows di itch.io.',
   },
   {
-    quarter: 'Q2 · Bulan 4–6',
+    quarter: 'Q2 · Bulan 4-6',
     phase: 'Alpha Stage',
     status: 'Berikutnya',
     summary: 'Pengembangan sistem audit berlapis, fitur suap non-tunai, dan integrasi grafik piksel final.',
   },
   {
-    quarter: 'Q3 · Bulan 7–9',
+    quarter: 'Q3 · Bulan 7-9',
     phase: 'Beta & Demo',
     status: 'Rencana',
     summary: 'Uji coba pemain tertutup, perilisan demo di Steam, dan penyeimbangan aturan harian.',
   },
   {
-    quarter: 'Q4 · Bulan 10–12',
+    quarter: 'Q4 · Bulan 10-12',
     phase: 'Commercial Launch',
     status: 'Target rilis',
     summary: 'Peluncuran penuh Seybay di PC (Steam) beserta pembaruan konten cerita.',
