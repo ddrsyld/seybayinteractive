@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  /* Warm archival paper ramp (sourced from Pitch Deck) */
+  --color-paper: #f4efe2;
+  --color-paper-warm: #e8dfcb;
+  --color-paper-kraft: #dcd0b6;
+  --color-paper-card: #fbf7ed;
+  --color-paper-line: rgba(33, 40, 43, 0.14);
+
+  /* Ink hierarchy */
+  --color-ink: #21282b;
+  --color-ink-secondary: #434d52;
+  --color-ink-muted: #5f696e;
+
+  /* Brand & semantic stamp colors (Pitch Deck + Eagle emblem) */
+  --color-azura: #203a59;
+  --color-slate-deep: #324652;
+  --color-slate-panel: #3c515f;
+  --color-slate-edge: rgba(244, 239, 226, 0.18);
+  --color-amber-lcd: #e8b872;
+  --color-approve: #1f7a35;
+  --color-approve-hover: #18622a;
+  --color-reject: #b5312b;
+  --color-reject-hover: #962621;
+
+  --font-display: "Courier Prime", "Courier New", ui-monospace, monospace;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--color-azura);
+    outline-offset: 2px;
+  }
+}
+
+/* Primary aged dossier paper */
+.paper-surface {
+  background-color: var(--color-paper);
+  background-image: radial-gradient(rgba(33, 40, 43, 0.045) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Gentle warm parchment step */
+.paper-band {
+  background-color: var(--color-paper-warm);
+}
+
+/* Tactile kraft folder band (replaces harsh black slabs for mid-page dossier sections) */
+.kraft-surface {
+  background-color: var(--color-paper-kraft);
+  background-image: radial-gradient(rgba(33, 40, 43, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Muted Azura slate-blue matching the SEYBAY eagle emblem (zero harsh black) */
+.slate-surface {
+  background-color: var(--color-slate-deep);
+}
+
+/* Somber 43°C sky gradient behind the transparent barred booth window */
+.heat-haze {
+  background: linear-gradient(180deg, #324652 0%, #556162 46%, #948369 82%, #baa382 100%);
+}
+
+/* Neutral depth shadows for real physical paper/desk props (no colored glows) */
+.prop-shadow {
+  filter: drop-shadow(0 16px 24px rgba(33, 40, 43, 0.22));
+}
+
+.prop-shadow-heavy {
+  filter: drop-shadow(0 22px 32px rgba(24, 34, 40, 0.34));
+}
+
+/* Rubber stamp ink impact using a single clean ease-out curve */
+@keyframes stamp-impact {
+  0% {
+    opacity: 0;
+    transform: scale(1.65) rotate(-10deg);
+  }
+  100% {
+    opacity: 0.96;
+    transform: scale(1) rotate(-7deg);
+  }
+}
+
+.animate-stamp-impact {
+  animation: stamp-impact 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stamp-impact {
+    animation: none;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "SEYBAY",
+  "description": "Website promosi dan demo interaktif web untuk SEYBAY — game simulasi pemeriksaan dokumen distopia di pos perbatasan Azura Corp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
