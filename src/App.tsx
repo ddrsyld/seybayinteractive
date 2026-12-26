@@ -23,6 +23,8 @@ import {
   ParallaxHeroSection,
   ScrollHeatBar,
 } from './components/ScrollShowcase';
+import { StoryChapterMarker } from './components/StoryChapterMarker';
+import { StoryBookCompanion } from './components/StoryBookCompanion';
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -70,6 +72,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen paper-surface text-ink">
         <ScrollHeatBar />
+        <StoryBookCompanion />
 
         {/* Top navigation bar (strict 3-zone contract) */}
         <header className="fixed top-0 left-0 right-0 z-40 border-b border-paper-line bg-paper/92 backdrop-blur-sm">
@@ -127,6 +130,7 @@ export default function App() {
           {/* 3. Fitur utama (asymmetric editorial layout) */}
           <section id="fitur" className="relative border-t border-paper-line paper-surface py-24 px-6">
             <div className="mx-auto max-w-[1160px]">
+              <StoryChapterMarker number="03" title="Pemeriksaan satu demi satu" />
               <motion.div
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -136,7 +140,7 @@ export default function App() {
               >
                 <div className="max-w-2xl">
                   <p className="font-mono text-xs font-medium text-reject">Mekanik utama</p>
-                  <h2 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-ink leading-tight">
+                  <h2 className="mt-2 font-display text-4xl font-semibold leading-[1.05] text-ink sm:text-5xl lg:text-6xl">
                     Lebih dalam dari sekadar menyamakan tanggal
                   </h2>
                 </div>
@@ -238,6 +242,7 @@ export default function App() {
           {/* 4. Tujuh arketipe warga (warm kraft folder surface) */}
           <section id="arketipe" className="kraft-surface text-ink py-24 px-6 border-y border-paper-line">
             <div className="mx-auto max-w-[1160px]">
+              <StoryChapterMarker number="04" title="Warga di depan loket" />
               <motion.div
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -249,7 +254,7 @@ export default function App() {
                   <p className="font-mono text-xs font-medium text-azura">
                     Arsitektur karakter
                   </p>
-                  <h2 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-ink">
+                  <h2 className="mt-2 font-display text-4xl font-semibold leading-[1.05] text-ink sm:text-5xl lg:text-6xl">
                     Tujuh arketipe warga di depan loket
                   </h2>
                 </div>
@@ -356,6 +361,7 @@ export default function App() {
                 className="relative overflow-hidden rounded-[4px] border border-slate-edge slate-surface text-paper-card p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-md"
               >
                 <div className="lg:col-span-6 space-y-5 relative z-10">
+                  <StoryChapterMarker number="07" title="Keputusan yang menentukan segalanya" tone="slate" />
                   <p className="font-mono text-xs text-[#E8B872]">
                     {GAME_META.engine} · {GAME_META.platform}
                   </p>

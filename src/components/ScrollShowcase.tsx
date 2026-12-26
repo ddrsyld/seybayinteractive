@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import {
   motion,
+  useReducedMotion,
   useMotionValueEvent,
   useScroll,
   useSpring,
@@ -9,6 +10,7 @@ import {
 } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { GAME_META, ITCH_IO_URL, ROADMAP_PHASES } from '../data/seybayData';
+import { StoryChapterMarker } from './StoryChapterMarker';
 import {
   DistantSkylineLayer,
   SeybayEagleMark,
@@ -209,7 +211,7 @@ export function ParallaxHeroSection() {
             style={{ top: hudTop }}
             className="pointer-events-none absolute left-3.5 right-3.5 sm:left-5 sm:right-5 z-10 flex items-center justify-between font-mono text-[10px] sm:text-[11px] text-paper/80 tabular-nums"
           >
-            <span>Pos perbatasan 04 · Seybay</span>
+            <span>Bab 01 · Pos perbatasan 04</span>
             <span>Suhu luar 43°C</span>
           </motion.div>
 
@@ -558,6 +560,7 @@ function CorridorArch({ baseZ, cameraZ }: { baseZ: number; cameraZ: MotionValue<
 export function FlyThroughStage() {
   const stageRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(1);
+  const shouldReduceMotion = useReducedMotion() ?? false;
 
   const { scrollYProgress } = useScroll({
     target: stageRef,
@@ -578,30 +581,73 @@ export function FlyThroughStage() {
     if (idx !== activeIndex) setActiveIndex(idx);
   });
 
+  if (shouldReduceMotion) {
+    return (
+      <section
+        id="terbang"
+        className="slate-surface border-y border-slate-edge px-5 py-16 text-paper sm:px-6 sm:py-20"
+      >
+        <div className="mx-auto max-w-[1160px]">
+          <StoryChapterMarker number="02" title="Berkas masuk" tone="slate" />
+          <div className="mb-8 flex items-end justify-between gap-4 border-b border-slate-edge pb-4">
+            <div>
+              <p className="font-mono text-xs text-paper/70">Catatan pos perbatasan</p>
+              <h2 className="mt-2 max-w-3xl font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
+                Enam berkas menumpuk sebelum gerbang ditutup
+              </h2>
+            </div>
+            <span className="hidden font-mono text-xs text-paper/65 sm:block">01 — 06</span>
+          </div>
+          <div className="grid gap-5">
+            {TUNNEL_NODES.map((node) => (
+              <article
+                key={node.id}
+                className="overflow-hidden rounded-[4px] border border-ink/15 bg-paper-card text-ink shadow-md md:grid md:grid-cols-12"
+              >
+                <div className="flex flex-col justify-center md:col-span-7">
+                  {node.renderVisual()}
+                </div>
+                <div className="flex flex-col justify-between gap-4 p-5 sm:p-6 md:col-span-5">
+                  <div>
+                    <p className="font-mono text-[11px] font-medium text-reject">
+                      {node.indexLabel}. {node.kicker}
+                    </p>
+                    <h3 className="mt-2 font-display text-lg font-semibold leading-snug sm:text-xl">
+                      {node.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+                      {node.caption}
+                    </p>
+                  </div>
+                  <p className="border-t border-paper-line pt-3 font-mono text-[11px] text-ink-muted">
+                    Arsip {node.indexLabel} / 06
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       id="terbang"
       ref={stageRef}
-      className="relative h-[520vh] slate-surface text-paper"
+      className="relative h-[460vh] slate-surface text-paper"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between">
-        {/* Clean matte corridor perspective guide lines */}
-        <svg
-          viewBox="0 0 1200 700"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-12"
+        <div
+          className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-paper/10"
           aria-hidden="true"
-        >
-          <line x1="0" y1="0" x2="600" y2="350" stroke="#F4EFE2" strokeWidth="1" />
-          <line x1="1200" y1="0" x2="600" y2="350" stroke="#F4EFE2" strokeWidth="1" />
-          <line x1="0" y1="700" x2="600" y2="350" stroke="#F4EFE2" strokeWidth="1" />
-          <line x1="1200" y1="700" x2="600" y2="350" stroke="#F4EFE2" strokeWidth="1" />
-          <line x1="300" y1="700" x2="600" y2="350" stroke="#F4EFE2" strokeWidth="0.7" />
-          <line x1="900" y1="700" x2="600" y2="350" stroke="#F4EFE2" strokeWidth="0.7" />
-        </svg>
+        />
 
-        <div className="relative z-30 mx-auto w-full max-w-[1160px] px-6 pt-20 flex items-center justify-between font-mono text-xs text-paper/75">
-          <span>Enam arsip Seybay</span>
+        <div className="relative z-30 mx-auto w-full max-w-[1160px] px-6 pt-20 flex items-center justify-between gap-4 font-mono text-xs text-paper/75">
+          <div>
+            <p className="text-[10px] text-paper/55">Bab 02 · Berkas masuk</p>
+            <span>Enam arsip dalam satu shift</span>
+          </div>
           <span className="tabular-nums">0{activeIndex} / 06</span>
         </div>
 
@@ -644,15 +690,17 @@ export function FlyThroughStage() {
  */
 export function HomeAtmosphereStrip() {
   const ref = useRef<HTMLElement>(null);
+  const shouldReduceMotion = useReducedMotion() ?? false;
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
   });
 
-  const leftY = useTransform(scrollYProgress, [0, 1], [40, -40]);
-  const leftRotate = useTransform(scrollYProgress, [0, 1], [-2.5, 1.2]);
-  const rightY = useTransform(scrollYProgress, [0, 1], [-32, 44]);
-  const rightRotate = useTransform(scrollYProgress, [0, 1], [2, -1.2]);
+  const leftY = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [40, -40]);
+  const leftRotate = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [-2.5, 1.2]);
+  const rightY = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [-32, 44]);
+  const rightRotate = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [2, -1.2]);
+  const roomY = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [-14, 14]);
 
   return (
     <section
@@ -662,10 +710,8 @@ export function HomeAtmosphereStrip() {
     >
       <div className="mx-auto max-w-[1160px] grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-5 space-y-5">
-          <p className="font-mono text-xs font-medium text-azura">
-            Kehidupan di luar loket
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-ink leading-tight">
+          <StoryChapterMarker number="05" title="Yang menunggu sepulang shift" />
+          <h2 className="font-display text-4xl font-semibold leading-[1.05] text-ink sm:text-5xl">
             Rumah yang dipaku rapat demi menahan panas
           </h2>
           <p className="text-base text-ink-secondary leading-relaxed">
@@ -685,46 +731,75 @@ export function HomeAtmosphereStrip() {
           </div>
         </div>
 
-        <div className="lg:col-span-7 grid grid-cols-2 gap-6 items-start">
+        <div className="lg:col-span-7">
           <motion.figure
             style={{ y: leftY, rotate: leftRotate }}
-            className="rounded-[4px] border border-paper-line bg-paper-card p-5 shadow-sm will-change-transform"
+            className="group/room relative overflow-hidden rounded-[4px] border border-paper-line bg-paper-card p-2 shadow-md will-change-transform sm:p-3"
           >
-            <div className="aspect-[4/3] flex items-center justify-center rounded-[2px] bg-paper-warm p-4">
-              <img
-                src="/assets/seybay/web/jendela.webp"
-                alt="Jendela kayu rumah Aldo yang dipaku papan pelindung panas"
-                referrerPolicy="no-referrer"
-                className="max-h-full w-auto prop-shadow"
+            <div className="relative aspect-[16/9] overflow-hidden rounded-[2px] bg-[#554A3E]">
+              <motion.img
+                src="/assets/seybay/web/aldo-ruang-keluarga.webp"
+                alt="Ilustrasi ruang keluarga Aldo: sofa lusuh, televisi tabung, meja kecil, dan kamar di belakang"
+                loading="lazy"
+                decoding="async"
+                style={{ y: roomY, scale: 1.08 }}
+                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover/room:scale-[1.09]"
               />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-ink/85 via-ink/35 to-transparent px-4 pb-3 pt-12 text-paper-card sm:px-5 sm:pb-4">
+                <div>
+                  <p className="font-mono text-[10px] text-paper/75">
+                    Catatan rumah {"\u00b7"} 14/08/2045
+                  </p>
+                  <p className="mt-1 font-display text-base font-semibold sm:text-lg">Ruang keluarga Aldo</p>
+                </div>
+                <span className="hidden border border-paper/45 px-2 py-1 font-mono text-[10px] text-paper sm:block">
+                  43{"\u00b0"}C di luar
+                </span>
+              </div>
+              <span className="pointer-events-none absolute left-3 top-3 border border-paper/30 bg-ink/50 px-2 py-1 font-mono text-[9px] text-paper/90 backdrop-blur-sm sm:left-4 sm:top-4">
+                Laporan visual 01 / 03
+              </span>
             </div>
-            <figcaption className="mt-4">
-              <p className="font-display text-sm font-semibold text-ink">Jendela berpapan</p>
-              <p className="mt-1 text-xs text-ink-secondary leading-relaxed">
-                Papan kayu menahan silau dan hawa panas 43°C di luar ruangan.
-              </p>
-            </figcaption>
           </motion.figure>
 
-          <motion.figure
-            style={{ y: rightY, rotate: rightRotate }}
-            className="mt-10 rounded-[4px] border border-paper-line bg-paper-card p-5 shadow-sm will-change-transform"
-          >
-            <div className="aspect-[4/3] flex items-center justify-center rounded-[2px] bg-paper-warm p-4">
-              <img
-                src="/assets/seybay/web/lemari.webp"
-                alt="Lemari kayu tua tempat penyimpanan kebutuhan keluarga Aldo"
-                referrerPolicy="no-referrer"
-                className="max-h-full w-auto prop-shadow"
-              />
-            </div>
-            <figcaption className="mt-4">
-              <p className="font-display text-sm font-semibold text-ink">Lemari keluarga</p>
-              <p className="mt-1 text-xs text-ink-secondary leading-relaxed">
-                Tempat menyimpan bekal harian dan barang sisa yang bisa ditukar.
-              </p>
-            </figcaption>
-          </motion.figure>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-5 sm:gap-4">
+            <motion.figure
+              style={{ y: leftY, rotate: leftRotate }}
+              className="group/room-card overflow-hidden rounded-[4px] border border-paper-line bg-paper-card p-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-md sm:p-2.5"
+            >
+              <div className="aspect-[4/3] overflow-hidden rounded-[2px] bg-paper-kraft">
+                <img
+                  src="/assets/seybay/web/aldo-kamar.webp"
+                  alt="Kamar kecil keluarga Aldo dengan tempat tidur dan jendela yang ditutup papan"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover/room-card:scale-105"
+                />
+              </div>
+              <figcaption className="px-1 pb-1 pt-2">
+                <p className="font-display text-xs font-semibold text-ink sm:text-sm">Kamar keluarga</p>
+                <p className="mt-0.5 font-mono text-[9px] text-ink-muted sm:text-[10px]">Istirahat di sela shift</p>
+              </figcaption>
+            </motion.figure>
+            <motion.figure
+              style={{ y: rightY, rotate: rightRotate }}
+              className="group/room-card mt-3 overflow-hidden rounded-[4px] border border-paper-line bg-paper-card p-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-md sm:mt-5 sm:p-2.5"
+            >
+              <div className="aspect-[4/3] overflow-hidden rounded-[2px] bg-paper-kraft">
+                <img
+                  src="/assets/seybay/web/aldo-dapur.webp"
+                  alt="Dapur rumah Aldo yang sederhana dengan meja makan dan lemari kayu"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover/room-card:scale-105"
+                />
+              </div>
+              <figcaption className="px-1 pb-1 pt-2">
+                <p className="font-display text-xs font-semibold text-ink sm:text-sm">Dapur kecil</p>
+                <p className="mt-0.5 font-mono text-[9px] text-ink-muted sm:text-[10px]">Bekal untuk empat tiket</p>
+              </figcaption>
+            </motion.figure>
+          </div>
         </div>
       </div>
     </section>
@@ -753,9 +828,10 @@ export function AnimatedRoadmapSection() {
       className="relative overflow-hidden paper-surface py-24 px-6"
     >
       <div className="mx-auto max-w-[1160px]">
+        <StoryChapterMarker number="06" title="Harga setiap keputusan" />
         <div className="max-w-2xl mb-14">
           <p className="font-mono text-xs font-medium text-azura">Rencana produksi</p>
-          <h2 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-ink">
+          <h2 className="mt-2 font-display text-4xl font-semibold leading-[1.05] text-ink sm:text-5xl">
             Roadmap pengembangan satu tahun
           </h2>
         </div>

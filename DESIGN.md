@@ -47,6 +47,8 @@ Hindari hitam pekat (`#171D20`, `#111`, `#000`) maupun blob gradasi radial. Guna
 
 ## 4. Koreografi Gerak (*Scroll & Interaction*)
 - **Smooth scroll**: `Lenis` (`duration: 1.15`), otomatis nonaktif saat `prefers-reduced-motion: reduce`.
+- **Alur cerita satu shift**: Bab 01 Pos Perbatasan -> 02 Berkas masuk -> 03 Pemeriksaan -> 04 Warga di antrean -> 05 Rumah Aldo -> 06 Harga keputusan -> 07 Giliranmu. `StoryChapterMarker` menandai bab dan `StoryBookCompanion` merangkum adegan aktif di buku yang terbuka saat guliran.
+- **Perpindahan adegan**: Setiap bab mempertahankan latar dan properti SEYBAY. Progres dokumen di lorong 3D menjadi penunjuk urutan, lalu cerita berpindah dari keputusan petugas ke akibatnya pada keluarga Aldo.
 - **Kurva standar**: Satu kurva ease-out `[0.22, 1, 0.36, 1]` tanpa efek pantul berlebihan atau animasi berulang tanpa interaksi.
 - **Gerak terhubung guliran**:
   - `ScrollHeatBar`: Garis merah tipis `2px` solid di atas layar.
