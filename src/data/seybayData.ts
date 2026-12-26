@@ -7,7 +7,7 @@ export const GAME_META = {
   authors: 'Aabdii, Ramyuan, khaeez, Two_biib, dedybaik',
   engine: 'Unity Engine',
   platform: 'Khusus Windows',
-  email: 'seybaydev@gmail.com',
+  email: 'seybayinteractive@gmail.com',
   genre: 'Simulasi · 2D · Ekonomi · Narasi',
 };
 
